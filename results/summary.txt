@@ -1,0 +1,20 @@
+Scenario: 3 eNodeBs 1 km apart, 12 UEs at 5-30 m/s, 2.0 Mbit/s offered per UE (24.0 Mbit/s total), 30 s simulated, seed 1
+
+=== 1a. SCHEDULER COMPARISON, LOADED NETWORK (hysteresis 3 dB, time-to-trigger 160 ms) ===
+scheduler            thr[Mbit/s]  worst UE  fairness  lat mean[ms]  lat p95[ms]  loss[%]
+Round robin                23.24      1.81     0.999          29.0        240.0     4.17
+Proportional fair          23.36      1.84     0.999          30.2        233.0     3.03
+Max rate                   23.38      1.82     0.999          20.8        151.0     2.66
+
+=== 1b. SCHEDULER COMPARISON, FULL BUFFER (50 Mbit/s offered per UE) ===
+scheduler            thr[Mbit/s]   best UE  worst UE  fairness
+Round robin                78.10     20.82      2.04     0.674
+Proportional fair          84.90     21.46      2.60     0.707
+Max rate                  106.73     33.97      0.07     0.392
+
+=== 2. HANDOVER PARAMETERS (proportional fair scheduler) ===
+hysteresis  TTT[ms]  handovers  ping-pongs  loss[%]  lat p95[ms]
+       0 dB        0        345         314     1.54        208.0
+       3 dB        0        107          79     1.91        216.0
+       3 dB      160         13           4     3.03        233.0
+       6 dB      320          5           0     6.45        256.0
